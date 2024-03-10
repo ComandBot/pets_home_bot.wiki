@@ -1,6 +1,62 @@
 # План разработки проекта
 
-## 1. Схема базы данных
+## 1. Схема базы данных? ее описание
 
 ![shelter.png](images%2Fshelter.png)
-Welcome to the pets_home_bot wiki!
+
+
+### Описание сущностей
+
+**Shelter** - описывает приют для животных.<br>
+Имеет следующие поля:
+* **private int id** - идентификатор приюта
+* **private String nameShelter** - наименование приюта
+* **private String description** - описание приюта
+* **private byte[] scheme** - схема подъезда
+* **private PetsTypes petsTypes** - тип животных содержащихся в приюте
+* **private List<Pet> pets** - список животных приюта
+* **private List<Consultation> consultations** - список консультаций предоставляемых приютом
+* **private List<ShelterInfo> shelterInfos** - дополнительная информация о приюте
+
+```
+package ru.skypro.pets_home_bot.api_bot.model;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import ru.skypro.pets_home_bot.api_bot.enums.PetsTypes;
+import java.util.List;
+
+@Entity
+@Data
+@Table(name = "shelters")
+public class Shelter {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @Column(name = "name_shelter")
+    private String nameShelter;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    @Lob
+    private byte[] scheme;
+
+    @Column(name = "pet_type")
+    @Enumerated(EnumType.STRING)
+    private PetsTypes petsTypes;
+
+    @OneToMany(mappedBy = "shelter")
+    private List<Pet> pets;
+
+    @OneToMany(mappedBy = "shelter")
+    private List<Consultation> consultations;
+
+    @OneToMany(mappedBy = "shelter")
+    private List<ShelterInfo> shelterInfos;
+}
+```
+
+
+
