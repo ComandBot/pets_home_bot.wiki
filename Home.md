@@ -91,6 +91,39 @@ public class ShelterInfo {
 }
 ```
 
+#### Consultation - описывает консультации приюта, которые может получить пользователь.
+Имеет следующие поля:
+* **private int id** - идентификатор консультации
+* **private String typeInfo** - наименование консультации(информация о кинологах, транпортировка животных и т.д.)
+* **private String definition** - непосредственный текст консультации(номер кинолога, транспортировать в клетке и т. д.)
+* **private Shelter shelter** - приют к которой относится консультация
+
+```java
+package ru.skypro.pets_home_bot.api_bot.model;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Entity
+@Data
+@Table(name = "consultations")
+public class Consultation {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @Column(name = "type_consultation")
+    private String typeConsultation;
+
+    @Column(columnDefinition = "TEXT")
+    private String definition;
+
+    @ManyToOne
+    @JoinColumn(name = "shelter_id")
+    private Shelter shelter;
+}
+```
+
 
 
 
