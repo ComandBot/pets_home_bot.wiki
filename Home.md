@@ -1,6 +1,6 @@
 # План разработки проекта
 
-## 1. Схема базы данных? ее описание
+## 1. Схема базы данных ее описание
 
 ![shelter.png](images%2Fshelter.png)
 
@@ -18,7 +18,7 @@
 * **private List<Consultation> consultations** - список консультаций предоставляемых приютом
 * **private List<ShelterInfo> shelterInfos** - дополнительная информация о приюте
 
-```
+```java
 package ru.skypro.pets_home_bot.api_bot.model;
 
 import jakarta.persistence.*;
