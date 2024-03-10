@@ -5,9 +5,9 @@
 ![shelter.png](images%2Fshelter.png)
 
 
-### Описание сущностей
+### 1.1 Описание сущностей
 
-#### Shelter - описывает приют для животных.
+#### 1.1.1 Shelter - описывает приют для животных.
 Имеет следующие поля:
 * **private int id** - идентификатор приюта
 * **private String nameShelter** - наименование приюта
@@ -58,7 +58,7 @@ public class Shelter {
 }
 ```
 
-#### ShelterInfo - описывает дополнительную информацию о приюте
+#### 1.1.2 ShelterInfo - описывает дополнительную информацию о приюте
 Имеет следующие поля:
 * **private int id** - идентификатор дополнительной информации
 * **private String typeInfo** - наименование информации(адрес приюта, пропускной режим и т.д)
@@ -91,7 +91,7 @@ public class ShelterInfo {
 }
 ```
 
-#### Consultation - описывает консультации приюта, которые может получить пользователь.
+#### 1.1.3 Consultation - описывает консультации приюта, которые может получить пользователь.
 Имеет следующие поля:
 * **private int id** - идентификатор консультации
 * **private String typeInfo** - наименование консультации(информация о кинологах, транпортировка животных и т.д.)
@@ -117,6 +117,43 @@ public class Consultation {
 
     @Column(columnDefinition = "TEXT")
     private String definition;
+
+    @ManyToOne
+    @JoinColumn(name = "shelter_id")
+    private Shelter shelter;
+}
+```
+
+#### 1.1.4 Pet - описывает животное.
+Имеет следующие поля:
+* **private int id** - идентификатор животного
+* **private String name** - имя животного
+* **private Owner owner** - усыновитель животного
+* **private AvatarPet avatarPet** - аватар животного с фото и подробным описанием
+* **private Shelter shelter** - приют в котором находится или находилось животное
+
+```java
+package ru.skypro.pets_home_bot.api_bot.model;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Entity
+@Data
+@Table(name = "pets")
+public class Pet {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @Column(name = "pet_name")
+    private String name;
+
+    @OneToOne(mappedBy = "ownerId.pet")
+    private Owner owner;
+
+    @OneToOne(mappedBy = "pet")
+    private AvatarPet avatarPet;
 
     @ManyToOne
     @JoinColumn(name = "shelter_id")
