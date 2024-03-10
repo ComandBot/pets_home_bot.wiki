@@ -7,7 +7,7 @@
 
 ### Описание сущностей
 
-**Shelter** - описывает приют для животных.<br>
+#### Shelter - описывает приют для животных.
 Имеет следующие поля:
 * **private int id** - идентификатор приюта
 * **private String nameShelter** - наименование приюта
@@ -57,6 +57,41 @@ public class Shelter {
     private List<ShelterInfo> shelterInfos;
 }
 ```
+
+#### ShelterInfo - описывает дополнительную информацию о приюте
+Имеет следующие поля:
+* **private int id** - идентификатор дополнительной информации
+* **private String typeInfo** - наименование информации(адрес приюта, пропускной режим и т.д)
+* **private String definition** - непосредственный текст информации(ул. Ленина 24, получить пропуск и т. д.)
+* **private Shelter shelter** - приют к которой относится информация
+
+```java
+package ru.skypro.pets_home_bot.api_bot.model;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Entity
+@Data
+@Table(name = "shelter_info")
+public class ShelterInfo {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @Column(name = "type_info")
+    private String typeInfo;
+
+    @Column(columnDefinition = "TEXT")
+    private String definition;
+
+    @ManyToOne
+    @JoinColumn(name = "shelter_id")
+    private Shelter shelter;
+}
+```
+
+
 
 
 
