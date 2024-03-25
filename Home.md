@@ -2,7 +2,7 @@
 
 ## 1. Примерная логика работы бота
 
-![PetsBot.jpg](images%PetsBot.jpg)
+![PetsBot.jpg](images%2FPetsBot.jpg)
 
 ## 2. Схема базы данных и ее описание
 
